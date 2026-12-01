@@ -93,9 +93,9 @@ def Euler() -> ButcherTableau:
         y_{n+1} = y_n + h * f(t_n, y_n)
     """
     return ButcherTableau(
-        c=torch.tensor([0.0]),
-        a=torch.tensor([[0.0]]),
-        b=torch.tensor([1.0]),
+        c=torch.tensor([0.0], dtype=torch.float64),
+        a=torch.tensor([[0.0]], dtype=torch.float64),
+        b=torch.tensor([1.0], dtype=torch.float64),
         order=1,
         name="euler",
     )
@@ -111,12 +111,12 @@ def Midpoint() -> ButcherTableau:
         y_{n+1} = y_n + h * k2
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.5]),
+        c=torch.tensor([0.0, 0.5], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0],
             [0.5, 0.0],
-        ]),
-        b=torch.tensor([0.0, 1.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([0.0, 1.0], dtype=torch.float64),
         order=2,
         name="midpoint",
     )
@@ -132,12 +132,12 @@ def Heun() -> ButcherTableau:
         y_{n+1} = y_n + h/2 * (k1 + k2)
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 1.0]),
+        c=torch.tensor([0.0, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0],
             [1.0, 0.0],
-        ]),
-        b=torch.tensor([0.5, 0.5]),
+        ], dtype=torch.float64),
+        b=torch.tensor([0.5, 0.5], dtype=torch.float64),
         order=2,
         name="heun",
     )
@@ -150,12 +150,12 @@ def Ralston() -> ButcherTableau:
     Optimal second-order method minimizing truncation error.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 2.0/3.0]),
+        c=torch.tensor([0.0, 2.0/3.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0],
             [2.0/3.0, 0.0],
-        ]),
-        b=torch.tensor([0.25, 0.75]),
+        ], dtype=torch.float64),
+        b=torch.tensor([0.25, 0.75], dtype=torch.float64),
         order=2,
         name="ralston",
     )
@@ -169,13 +169,13 @@ def SSPRK3() -> ButcherTableau:
     Preserves total variation diminishing (TVD) property.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 1.0, 0.5]),
+        c=torch.tensor([0.0, 1.0, 0.5], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0],
             [1.0, 0.0, 0.0],
             [0.25, 0.25, 0.0],
-        ]),
-        b=torch.tensor([1.0/6.0, 1.0/6.0, 2.0/3.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([1.0/6.0, 1.0/6.0, 2.0/3.0], dtype=torch.float64),
         order=3,
         name="ssprk3",
     )
@@ -193,14 +193,14 @@ def RK4() -> ButcherTableau:
         y_{n+1} = y_n + h/6 * (k1 + 2*k2 + 2*k3 + k4)
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.5, 0.5, 1.0]),
+        c=torch.tensor([0.0, 0.5, 0.5, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0],
             [0.5, 0.0, 0.0, 0.0],
             [0.0, 0.5, 0.0, 0.0],
             [0.0, 0.0, 1.0, 0.0],
-        ]),
-        b=torch.tensor([1.0/6.0, 1.0/3.0, 1.0/3.0, 1.0/6.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([1.0/6.0, 1.0/3.0, 1.0/3.0, 1.0/6.0], dtype=torch.float64),
         order=4,
         name="rk4",
     )
@@ -213,14 +213,14 @@ def RK38() -> ButcherTableau:
     Alternative fourth-order method with slightly different error characteristics.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 1.0/3.0, 2.0/3.0, 1.0]),
+        c=torch.tensor([0.0, 1.0/3.0, 2.0/3.0, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0],
             [1.0/3.0, 0.0, 0.0, 0.0],
             [-1.0/3.0, 1.0, 0.0, 0.0],
             [1.0, -1.0, 1.0, 0.0],
-        ]),
-        b=torch.tensor([1.0/8.0, 3.0/8.0, 3.0/8.0, 1.0/8.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([1.0/8.0, 3.0/8.0, 3.0/8.0, 1.0/8.0], dtype=torch.float64),
         order=4,
         name="rk38",
     )
@@ -238,7 +238,7 @@ def DOPRI5() -> ButcherTableau:
     Runge-Kutta formulae. J. Comp. Appl. Math. 6(1): 19-26.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.2, 0.3, 0.8, 8.0/9.0, 1.0, 1.0]),
+        c=torch.tensor([0.0, 0.2, 0.3, 0.8, 8.0/9.0, 1.0, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             [0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
@@ -247,8 +247,8 @@ def DOPRI5() -> ButcherTableau:
             [19372.0/6561.0, -25360.0/2187.0, 64448.0/6561.0, -212.0/729.0, 0.0, 0.0, 0.0],
             [9017.0/3168.0, -355.0/33.0, 46732.0/5247.0, 49.0/176.0, -5103.0/18656.0, 0.0, 0.0],
             [35.0/384.0, 0.0, 500.0/1113.0, 125.0/192.0, -2187.0/6784.0, 11.0/84.0, 0.0],
-        ]),
-        b=torch.tensor([35.0/384.0, 0.0, 500.0/1113.0, 125.0/192.0, -2187.0/6784.0, 11.0/84.0, 0.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([35.0/384.0, 0.0, 500.0/1113.0, 125.0/192.0, -2187.0/6784.0, 11.0/84.0, 0.0], dtype=torch.float64),
         b_error=torch.tensor([
             35.0/384.0 - 5179.0/57600.0,
             0.0,
@@ -257,7 +257,7 @@ def DOPRI5() -> ButcherTableau:
             -2187.0/6784.0 + 92097.0/339200.0,
             11.0/84.0 - 187.0/2100.0,
             -1.0/40.0,
-        ]),
+        ], dtype=torch.float64),
         order=5,
         error_order=4,
         name="dopri5",
@@ -275,7 +275,7 @@ def Tsit5() -> ButcherTableau:
     satisfying only the first column simplifying assumption.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.161, 0.327, 0.9, 0.9800255409045097, 1.0, 1.0]),
+        c=torch.tensor([0.0, 0.161, 0.327, 0.9, 0.9800255409045097, 1.0, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             [0.161, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
@@ -284,17 +284,18 @@ def Tsit5() -> ButcherTableau:
             [5.325864828439257, -11.748883564062828, 7.4955393428898365, -0.09249506636175525, 0.0, 0.0, 0.0],
             [5.86145544294642, -12.92096931784711, 8.159367898576159, -0.071584973281401, -0.028269050394068383, 0.0, 0.0],
             [0.09646076681806523, 0.01, 0.4798896504144996, 1.379008574103742, -3.290069515436081, 2.324710524099774, 0.0],
-        ]),
-        b=torch.tensor([0.09646076681806523, 0.01, 0.4798896504144996, 1.379008574103742, -3.290069515436081, 2.324710524099774, 0.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([0.09646076681806523, 0.01, 0.4798896504144996, 1.379008574103742, -3.290069515436081, 2.324710524099774, 0.0], dtype=torch.float64),
+        # Error weights b - b_hat (Tsitouras 2011)
         b_error=torch.tensor([
-            0.09646076681806523 - 0.001780011052226,
-            0.01 - 0.000816434459657,
-            0.4798896504144996 - -0.007880878010262,
-            1.379008574103742 - 0.144711007173263,
-            -3.290069515436081 - -0.582357165452555,
-            2.324710524099774 - 0.458082105929187,
-            0.0 - 1.0/66.0,
-        ]),
+            0.00178001105222577714,
+            0.0008164344596567469,
+            -0.007880878010261995,
+            0.1447110071732629,
+            -0.5823571654525552,
+            0.45808210592918697,
+            -1.0 / 66.0,
+        ], dtype=torch.float64),
         order=5,
         error_order=4,
         name="tsit5",
@@ -311,7 +312,7 @@ def Fehlberg45() -> ButcherTableau:
     which is inverted compared to DOPRI5's "5(4)".
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.25, 3.0/8.0, 12.0/13.0, 1.0, 0.5]),
+        c=torch.tensor([0.0, 0.25, 3.0/8.0, 12.0/13.0, 1.0, 0.5], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             [0.25, 0.0, 0.0, 0.0, 0.0, 0.0],
@@ -319,8 +320,8 @@ def Fehlberg45() -> ButcherTableau:
             [1932.0/2197.0, -7200.0/2197.0, 7296.0/2197.0, 0.0, 0.0, 0.0],
             [439.0/216.0, -8.0, 3680.0/513.0, -845.0/4104.0, 0.0, 0.0],
             [-8.0/27.0, 2.0, -3544.0/2565.0, 1859.0/4104.0, -11.0/40.0, 0.0],
-        ]),
-        b=torch.tensor([25.0/216.0, 0.0, 1408.0/2565.0, 2197.0/4104.0, -0.2, 0.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([25.0/216.0, 0.0, 1408.0/2565.0, 2197.0/4104.0, -0.2, 0.0], dtype=torch.float64),
         b_error=torch.tensor([
             25.0/216.0 - 16.0/135.0,
             0.0,
@@ -328,7 +329,7 @@ def Fehlberg45() -> ButcherTableau:
             2197.0/4104.0 - 28561.0/56430.0,
             -0.2 + 9.0/50.0,
             0.0 - 2.0/55.0,
-        ]),
+        ], dtype=torch.float64),
         order=4,
         error_order=5,
         name="fehlberg45",
@@ -346,20 +347,20 @@ def BogackiShampine() -> ButcherTableau:
     Runge-Kutta formulas. Appl. Math. Lett. 2(4): 321-325.
     """
     return ButcherTableau(
-        c=torch.tensor([0.0, 0.5, 0.75, 1.0]),
+        c=torch.tensor([0.0, 0.5, 0.75, 1.0], dtype=torch.float64),
         a=torch.tensor([
             [0.0, 0.0, 0.0, 0.0],
             [0.5, 0.0, 0.0, 0.0],
             [0.0, 0.75, 0.0, 0.0],
             [2.0/9.0, 1.0/3.0, 4.0/9.0, 0.0],
-        ]),
-        b=torch.tensor([2.0/9.0, 1.0/3.0, 4.0/9.0, 0.0]),
+        ], dtype=torch.float64),
+        b=torch.tensor([2.0/9.0, 1.0/3.0, 4.0/9.0, 0.0], dtype=torch.float64),
         b_error=torch.tensor([
             2.0/9.0 - 7.0/24.0,
             1.0/3.0 - 0.25,
             4.0/9.0 - 1.0/3.0,
             0.0 - 0.125,
-        ]),
+        ], dtype=torch.float64),
         order=3,
         error_order=2,
         name="bogacki_shampine",
